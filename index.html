@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Microsoft Windows 98</title>
+    <style>
+        * { box-sizing: border-box; user-select: none; }
+        body {
+            margin: 0; padding: 0;
+            background-color: #008080;
+            font-family: "Tahoma", "MS Sans Serif", sans-serif;
+            overflow: hidden; height: 100vh;
+        }
+        .crt {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+            background-size: 100% 3px; pointer-events: none; z-index: 9999;
+        }
+        #boot-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #000; color: #fff; z-index: 5000;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+        }
+        .boot-logo { font-size: 36px; font-weight: bold; margin-bottom: 10px; letter-spacing: 2px; }
+        .boot-logo span { color: #ff3300; }
+        .boot-bar { width: 300px; height: 18px; border: 2px solid #555; padding: 2px; margin-top: 20px; }
+        .boot-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #000080, #1084d0); transition: width 0.3s; }
+        .boot-btn {
+            margin-top: 25px; background: #c0c0c0; border: 2px outset #fff;
+            padding: 8px 20px; font-family: inherit; font-weight: bold; cursor: pointer;
+        }
+        .desktop { padding: 20px; display: flex; flex-direction: column; gap: 25px; width: 110px; }
+        .icon {
+            display: flex; flex-direction: column; align-items: center;
+            color: white; text-align: center; font-size: 12px; cursor: pointer;
+            text-shadow: 1px 1px 1px #000;
+        }
+        .icon-box {
+            width: 40px; height: 40px; background: #c0c0c0; border: 2px outset #fff;
+            display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 4px;
+        }
+        .icon:active .icon-box { border: 2px inset #fff; }
+        .win {
+            display: none; position: absolute; background: #c0c0c0;
+            border-top: 2px solid #fff; border-left: 2px solid #fff;
+            border-right: 2px solid #404040; border-bottom: 2px solid #404040;
+            box-shadow: 4px 4px 10px rgba(0,0,0,0.6); z-index: 10;
+        }
+        .title-bar {
+            background: linear-gradient(90deg, #000080, #1084d0); color: #fff;
+            font-weight: bold; font-size: 12px; padding: 3px 6px;
+            display: flex; justify-content: space-between; align-items: center; cursor: move;
+        }
+        .close-btn {
+            background: #c0c0c0; color: #000; border: 2px outset #fff;
+            width: 18px; height: 18px; line-height: 12px; text-align: center; cursor: pointer; font-weight: bold;
+        }
+        #icq-roster { top: 40px; right: 40px; width: 220px; }
+        .roster-list { background: #fff; border: 2px inset #808080; margin: 6px; padding: 6px; height: 240px; font-size: 12px; }
+        .contact { padding: 4px; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+        .contact:hover { background: #000080; color: #fff; }
+        .blink { animation: blinker 0.7s linear infinite; background: #ffff99; font-weight: bold; }
+        @keyframes blinker { 50% { opacity: 0.3; } }
+        #icq-msg-win { top: 80px; left: 160px; width: 440px; }
+        .chat-history {
+            background: #fff; border: 2px inset #808080; margin: 8px; padding: 8px;
+            height: 220px; overflow-y: auto; font-size: 13px; user-select: text;
+        }
+        .reply-box { margin: 8px; display: flex; flex-direction: column; gap: 6px; }
+        .win-btn {
+            background: #c0c0c0; border: 2px outset #fff; padding: 6px 10px;
+            font-family: inherit; font-size: 12px; cursor: pointer; text-align: left;
+        }
+        .win-btn:active { border: 2px inset #fff; }
+        .taskbar {
+            position: fixed; bottom: 0; left: 0; width: 100%; height: 28px;
+            background: #c0c0c0; border-top: 2px solid #fff;
+            display: flex; align-items: center; justify-content: space-between; padding: 0 6px; z-index: 100;
+        }
+        #ut-box {
+            display: none; position: fixed; bottom: 40px; left: 50%; transform: translateX(-50%);
+            width: 90%; max-width: 580px; background: #000; border: 4px solid #fff;
+            color: #fff; font-family: "Courier New", monospace; font-size: 16px; padding: 15px; z-index: 500;
+        }
+        body.corrupted { background-color: #220000; }
+    </style>
+</head>
+<body>
+    <div class="crt"></div>
+
+    <div id="boot-screen">
+        <div class="boot-logo">Microsoft <span>Windows 98</span></div>
+        <div style="font-size: 13px; color: #aaa;">Пользователь: Mike_OH | Огайо, 18 ноября 1998 г.</div>
+        <div class="boot-bar"><div class="boot-fill" id="boot-fill"></div></div>
+        <button class="boot-btn" id="power-btn" onclick="bootPC()">[ ВКЛЮЧИТЬ КОМПЬЮТЕР ]</button>
+    </div>
+
+    <div class="desktop">
+        <div class="icon" onclick="openWin('win-pc')"><div class="icon-box">💻</div><span>Мой компьютер</span></div>
+        <div class="icon" onclick="openWin('icq-roster')"><div class="icon-box">🌼</div><span>ICQ 98a</span></div>
+        <div class="icon" id="tape-icon" style="display:none;" onclick="runTape()">
+            <div class="icon-box" style="background:#300; color:red;">📼</div>
+            <span style="color:#ff5555; font-weight:bold;">TAPE_94.EXE</span>
+        </div>
+    </div>
+
+    <div class="win" id="win-pc" style="top: 60px; left: 140px; width: 320px;">
+        <div class="title-bar" onmousedown="drag(event, 'win-pc')"><span>💻 Мой компьютер</span><div class="close-btn" onclick="closeWin('win-pc')">X</div></div>
+        <div style="padding: 15px; font-size: 12px;">
+            <p>Диск (C:) — Свободно: 412 МБ</p>
+            <p>Дисковод (A:) — Нет дискеты</p>
+            <p style="color:#555;">Подключение к сети: Модем 56k (В сети)</p>
+        </div>
+    </div>
+
+    <div class="win" id="icq-roster">
+        <div class="title-bar" onmousedown="drag(event, 'icq-roster')"><span>🌼 ICQ 98a (Online)</span><div class="close-btn" onclick="closeWin('icq-roster')">X</div></div>
+        <div class="roster-list">
+            <div style="color:#000080; font-weight:bold; border-bottom:1px solid #ccc; margin-bottom:5px;">В сети (1):</div>
+            <div class="contact" id="tommy-contact" onclick="openChat()">
+                <span>🌼</span> <span id="tommy-name">Tommy_98 (4819204)</span>
+            </div>
+            <div style="color:#888; font-weight:bold; border-bottom:1px solid #ccc; margin:10px 0 5px;">Не в сети (2):</div>
+            <div class="contact" style="color:#777;"><span>🥀</span> Sarah_97</div>
+            <div class="contact" style="color:#777;"><span>🥀</span> Sheriff_Dept</div>
+        </div>
+        <div style="padding: 4px 8px; font-size: 11px; color: #333;">Ваш UIN: 7391042 (Mike_OH)</div>
+    </div>
+    <div class="win" id="icq-msg-win">
+        <div class="title-bar" onmousedown="drag(event, 'icq-msg-win')"><span>💬 Сообщение от Tommy_98</span><div class="close-btn" onclick="closeWin('icq-msg-win')">X</div></div>
+        <div class="chat-history" id="chat-box"></div>
+        <div class="reply-box" id="reply-buttons">
+            <div style="font-size: 11px; color: #555;">Выберите ваш ответ:</div>
+        </div>
+    </div>
+
+    <div class="win" id="win-part2" style="top: 150px; left: 200px; width: 400px; z-index: 600;">
+        <div class="title-bar" style="background: #800000;"><span>⚠️ СБОЙ СИСТЕМЫ // УТЕЧКА В СЕТЬ</span><div class="close-btn" onclick="closeWin('win-part2')">X</div></div>
+        <div style="padding: 15px; font-size: 13px;">
+            <p><strong>Объект переместился на внешний сервер (2012 год).</strong></p>
+            <p>Ваша система Windows 98 больше не отвечает.</p>
+            <a href="https://ТВОЙ_НИК.github.io/case-2012/" style="text-decoration:none;">
+                <button class="win-btn" style="font-weight:bold; color:#800000; text-align:center; width:100%;">[ ПОДКЛЮЧИТЬСЯ К СЕРВЕРУ 2012 ГОДА -> ]</button>
+            </a>
+        </div>
+    </div>
+
+    <div id="ut-box"><p id="ut-text"></p><p style="font-size:11px; color:#888;">[ Кликни по окну ]</p></div>
+
+    <div class="taskbar">
+        <button class="win-btn" style="font-weight:bold;" onclick="openWin('icq-roster')">⊞ Пуск | ICQ</button>
+        <div style="border: 2px inset #808080; padding: 2px 8px; font-size: 12px;" id="clock">23:41</div>
+    </div>
+
+    <script>
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playBeep(freq, dur) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'square';
+            osc.frequency.value = freq;
+            gain.gain.value = 0.05;
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.start(); setTimeout(() => osc.stop(), dur);
+        }
+        function playICQSound() { playBeep(880, 100); setTimeout(() => playBeep(1174, 150), 120); }
+
+        function bootPC() {
+            document.getElementById('power-btn').style.display = 'none';
+            const fill = document.getElementById('boot-fill');
+            fill.style.width = '100%';
+            playBeep(440, 200);
+            setTimeout(() => {
+                document.getElementById('boot-screen').style.display = 'none';
+                openWin('icq-roster');
+                setTimeout(() => {
+                    receiveMsg("Tommy_98", "Майк, ты тут?? Я залез в заброшенный ТЦ «Оакридж»!", "#0000ff");
+                    document.getElementById('tommy-contact').classList.add('blink');
+                    setReplies([
+                        { text: "Ты с ума сошёл? Уходи оттуда, там с 94-го года люди пропадают!", next: 1 },
+                        { text: "И что там внутри? Охраны нет?", next: 1 }
+                    ]);
+                }, 1500);
+            }, 1000);
+        }
+
+        let topZ = 20;
+        function openWin(id) { const w = document.getElementById(id); w.style.display = 'block'; w.style.zIndex = ++topZ; }
+        function closeWin(id) { document.getElementById(id).style.display = 'none'; }
+
+        function openChat() {
+            document.getElementById('tommy-contact').classList.remove('blink');
+            openWin('icq-msg-win');
+        }
+
+        function receiveMsg(sender, text, color, isCreepy = false) {
+            playICQSound();
+            const chat = document.getElementById('chat-box');
+            const p = document.createElement('p');
+            p.style.margin = '4px 0';
+            if (isCreepy) {
+                p.innerHTML = `<b style="color:${color}">${sender}:</b> <span style="background:#ffcccc; font-family:monospace; font-weight:bold;">${text}</span>`;
+            } else {
+                p.innerHTML = `<b style="color:${color}">${sender}:</b> ${text}`;
+            }
+            chat.appendChild(p);
+            chat.scrollTop = chat.scrollHeight;
+            if (document.getElementById('icq-msg-win').style.display !== 'block') {
+                document.getElementById('tommy-contact').classList.add('blink');
+            }
+        }
+
+        function setReplies(options) {
+            const box = document.getElementById('reply-buttons');
+            box.innerHTML = '<div style="font-size: 11px; color: #555;">Выберите ваш ответ:</div>';
+            options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'win-btn';
+                btn.innerText = "> " + opt.text;
+                btn.onclick = () => handleStory(opt.text, opt.next);
+                box.appendChild(btn);
+            });
+        }
+
+        function handleStory(userText, stage) {
+            const chat = document.getElementById('chat-box');
+            chat.innerHTML += `<p style="margin:4px 0;"><b style="color:#cc0000">Mike_OH (Вы):</b> ${userText}</p>`;
+            document.getElementById('reply-buttons').innerHTML = '<div style="font-size: 11px; color: #888;">Tommy_98 печатает...</div>';
+
+            if (stage === 1) {
+                setTimeout(() => {
+                    receiveMsg("Tommy_98", "Я нашёл ту самую закрытую подсобку! Тут сам включился старый телевизор. Идёт чёрно-белый мультик про кота в белых перчатках.", "#0000ff");
+                    setReplies([
+                        { text: "Выключи его и беги к выходу!", next: 2 },
+                        { text: "Что за кот? На кассете есть название?", next: 2 }
+                    ]);
+                }, 1500);
+            } else if (stage === 2) {
+                setTimeout(() => {
+                    receiveMsg("Tommy_98", "стой. музыка оборвалась. он перестал двигаться и смотрит прямо на меня из экрана. у него зубы как у человека...", "#0000ff");
+                    setTimeout(() => {
+                        receiveMsg("Tommy_98", "ОН ВЫЛЕЗ ИЗ ТЕЛЕКА ОН В КОРИДОРЕ ПОМОГ", "#0000ff");
+                        setTimeout(() => {
+                            chat.innerHTML += `<p style="color:#008000; font-size:11px;"><i>*** Пользователь Tommy_98 отключился (23:50) ***</i></p>`;
+                            setReplies([{ text: "ТОММИ?? ОТВЕТЬ!! Я ЗВОНЮ В ПОЛИЦИЮ!", next: 3 }]);
+                        }, 1200);
+                    }, 1800);
+                }, 1500);
+            } else if (stage === 3) {
+                setTimeout(() => {
+                    chat.innerHTML += `<p style="color:#008000; font-size:11px;"><i>*** Пользователь Tommy_98 в сети (23:53) ***</i></p>`;
+                    document.getElementById('tommy-name').innerText = "??? (4819204)";
+                    receiveMsg("Tommy_98", "привет майк :) я отправил тебе файл TAPE_94.EXE на рабочий стол. открой его. у меня теперь очень длинные руки.", "#000000", true);
+                    document.getElementById('reply-buttons').innerHTML = '<div style="color:red; font-weight:bold; font-size:12px;">Файл получен на Рабочий стол!</div>';
+                    document.getElementById('tape-icon').style.display = 'flex';
+                    playBeep(150, 500);
+                }, 2000);
+            }
+        }
+
+        const lines = [
+            "* Ты всё-таки запустил мою плёнку, Майк...",
+            "* Томми больше нет. Теперь его аккаунтом пользуюсь я.",
+            "* Мне тесно в 1998 году. Я ухожу дальше — в 2012-й.",
+            "* Попробуй найти меня там. :)"
+        ];
+        let step = 0;
+
+        function runTape() {
+            playBeep(100, 800);
+            document.body.classList.add('corrupted');
+            const box = document.getElementById('ut-box');
+            box.style.display = 'block';
+            document.getElementById('ut-text').innerText = lines[0];
+            box.onclick = () => {
+                step++;
+                if (step < lines.length) {
+                    playBeep(200, 80);
+                    document.getElementById('ut-text').innerText = lines[step];
+                } else {
+                    box.style.display = 'none';
+                    openWin('win-part2');
+                }
+            };
+        }
+
+        function drag(e, id) {
+            const win = document.getElementById(id); win.style.zIndex = ++topZ;
+            let sx = e.clientX - win.getBoundingClientRect().left, sy = e.clientY - win.getBoundingClientRect().top;
+            function move(ev) { win.style.left = ev.pageX - sx + 'px'; win.style.top = ev.pageY - sy + 'px'; }
+            document.addEventListener('mousemove', move);
+            document.onmouseup = () => { document.removeEventListener('mousemove', move); document.onmouseup = null; };
+        }
+    </script>
+</body>
+</html>
