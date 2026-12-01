@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>CASE #1994-OH // АРХИВ ШЕРИФА И ЛОГИ ICQ (УТЕЧКА 2014)</title>
+    <style>
+        /* Общий стиль старого архива 2000-х */
+        body {
+            background-color: #0d0d0d;
+            color: #c7c7c7;
+            font-family: "Courier New", Courier, monospace;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.5;
+            transition: background-color 0.5s;
+        }
+
+        /* Эффект полосок старого монитора (VHS / CRT) */
+        .crt-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.35) 50%);
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            border: 2px solid #444;
+            background-color: #141414;
+            padding: 25px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.9);
+        }
+
+        .header {
+            border-bottom: 2px dashed #555;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stamp {
+            color: #ff3333;
+            border: 2px solid #ff3333;
+            padding: 3px 8px;
+            display: inline-block;
+            font-weight: bold;
+            transform: rotate(-2deg);
+        }
+
+        .evidence-box {
+            background-color: #1c1c1c;
+            border-left: 4px solid #777;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .trollge-steps {
+            color: #9e9e9e;
+            font-size: 0.95em;
+        }
+
+        /* Стиль окна ICQ из конца 90-х (Windows 98) */
+        .icq-window {
+            background-color: #c0c0c0;
+            border-top: 2px solid #ffffff;
+            border-left: 2px solid #ffffff;
+            border-right: 2px solid #404040;
+            border-bottom: 2px solid #404040;
+            color: #000000;
+            font-family: "Tahoma", "Arial", sans-serif;
+            font-size: 13px;
+            margin: 25px 0;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.8);
+        }
+
+        .icq-titlebar {
+            background: linear-gradient(90deg, #000080, #1084d0);
+            color: #ffffff;
+            font-weight: bold;
+            padding: 4px 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .icq-chat-area {
+            background-color: #ffffff;
+            border: 2px inset #808080;
+            margin: 8px;
+            padding: 10px;
+            max-height: 320px;
+            overflow-y: auto;
+        }
+
+        .msg-user1 { color: #0000ff; font-weight: bold; }
+        .msg-user2 { color: #cc0000; font-weight: bold; }
+        .msg-system { color: #008000; font-style: italic; font-size: 12px; }
+        .msg-creepy { color: #000000; background-color: #ffcccc; font-family: "Courier New", monospace; font-weight: bold; padding: 2px 4px; }
+
+        .btn-secret {
+            background-color: #2b0000;
+            color: #ff4d4d;
+            border: 1px solid #ff4d4d;
+            padding: 10px 20px;
+            font-family: inherit;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .btn-secret:hover {
+            background-color: #ff4d4d;
+            color: #000;
+        }
+
+        /* Диалоговое окно в стиле Undertale / Deltarune */
+        #undertale-box {
+            display: none;
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 700px;
+            background-color: #000;
+            border: 4px solid #fff;
+            padding: 20px;
+            color: #fff;
+            font-size: 18px;
+            z-index: 1000;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.4);
+        }
+
+        body.incident-mode {
+            background-color: #1a0000;
+            color: #ffcccc;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="crt-overlay"></div>
+
+    <div class="container">
+        <div class="header">
+            <span class="stamp">СЕКРЕТНО // УТЕЧКА ФОНДА [SCP-████]</span>
+            <h1>ДЕЛО №1994-OH: ИНЦИДЕНТ В ТЦ «ОАКРИДЖ»</h1>
+            <p>Локация: Округ Саммит, штат Огайо, США | Обновлено: 2016 год</p>
+        </div>
+
+        <p><strong>Сводка:</strong> В ноябре 1994 года в заброшенном крыле торгового центра «Оакридж» полиция обнаружила запертую подсобку со старым телевизором и кассетой с чёрно-белым мультфильмом 1930-х годов. В 1998 году один из свидетелей попытался вернуться туда с ноутбуком и модемом.</p>
+
+        <!-- Блок с перепиской ICQ -->
+        <div class="icq-window">
+            <div class="icq-titlebar">
+                <span>🌼 ICQ History Log - UIN: 4819204 (Tommy_98) & UIN: 7391042 (Mike_OH)</span>
+                <span>[ _ ] [ □ ] [ X ]</span>
+            </div>
+            <div class="icq-chat-area">
+                <p class="msg-system">*** Начало лога: 18 ноября 1998 г., 23:41:12 ***</p>
+                <p><span class="msg-user1">Tommy_98 (23:41):</span> Майк, ты в сети? Я внутри старого молла. Охраны тут вообще нет.</p>
+                <p><span class="msg-user2">Mike_OH (23:42):</span> Ты псих, Томми. Сваливай оттуда, про это место с 94-го плохие слухи ходят.</p>
+                <p><span class="msg-user1">Tommy_98 (23:44):</span> Да ладно тебе. Я нашёл ту самую подсобку. Тут реально стоит старый телек и видик. И тут ужасно воняет, как будто что-то сгнило за стеной.</p>
+                <p><span class="msg-user2">Mike_OH (23:45):</span> Не включай ничего, просто уходи!</p>
+                <p><span class="msg-user1">Tommy_98 (23:47):</span> Поздно, телек сам включился. Тут идёт какой-то старый мультик про чёрного кота. У него белые перчатки и огромная улыбка. Стоп... музыка оборвалась.</p>
+                <p><span class="msg-user2">Mike_OH (23:48):</span> Томми??</p>
+                <p><span class="msg-user1">Tommy_98 (23:50):</span> он смотрит прямо на меня из экрана. у него зубы как у человека. я слышу шаги в коридоре, но они слишком быстрые. ОН В ДВЕРЯХ</p>
+                <p class="msg-system">*** Пользователь Tommy_98 (4819204) отключился в 23:50:44 ***</p>
+                <p><span class="msg-user2">Mike_OH (23:51):</span> ТОММИ ОТВЕТЬ Я ЗВОНЮ В ЭКСТРЕННЫЕ СЛУЖБЫ</p>
+                <p class="msg-system">*** Пользователь Tommy_98 (4819204) в сети (Статус: Не беспокоить) ***</p>
+                <p><span class="msg-user1">Tommy_98 (23:53):</span> <span class="msg-creepy">привет майк :) я в порядке. приходи в торговый центр. тут так весело. у меня теперь очень длинные руки.</span></p>
+                <p class="msg-system">*** Ошибка соединения. Архив изъят полицией штата Огайо 19.11.1998 ***</p>
+            </div>
+        </div>
+
+        <div class="evidence-box">
+            <h3>Улика #04: Записи из блокнота (найдено на месте)</h3>
+            <div class="trollge-steps">
+                <p><strong>Шаг 1 (Октябрь 1994):</strong> Проберись в закрытый торговый центр ночью. Найди комнату с работающим телевизором.</p>
+                <p><strong>Шаг 2:</strong> Посмотри старый мультик про чёрного кота в белых перчатках. Не обращай внимания, что на кассете нет этикетки.</p>
+                <p><strong>Шаг 3:</strong> Заметь, что кот перестал двигаться, а его улыбка растянулась на весь экран.</p>
+                <p><strong>Шаг 4 (18.11.1998):</strong> ИНЦИДЕНТ «РЕЗИНОВАЯ УЛЫБКА». ОН УМЕЕТ ПИСАТЬ С НАШИХ АККАУНТОВ.</p>
+            </div>
+        </div>
+
+        <button class="btn-secret" onclick="triggerIncident()">[ ОТКРЫТЬ ПОВРЕЖДЁННЫЙ ФАЙЛ: TAPE_1994.DAT ]</button>
+    </div>
+
+    <!-- Секретное диалоговое окно -->
+    <div id="undertale-box">
+        <p id="dialogue-text">* Ты зря открыл эту запись...</p>
+        <p style="font-size: 14px; color: #888; margin-top: 10px;">[ Нажми на окно, чтобы продолжить ]</p>
+    </div>
+
+    <script>
+        const phrases = [
+            "* Ты зря открыл эту запись...",
+            "* Томми и Майк больше не пишут в ICQ. Теперь там только я.",
+            "* Знаешь, как скучно в старом телевизоре, когда никто не смотрит?",
+            "* У меня очень длинные руки, друг. Я уже тянусь к твоему экрану. :)"
+        ];
+        let step = 0;
+
+        function triggerIncident() {
+            document.body.classList.add("incident-mode");
+            const box = document.getElementById("undertale-box");
+            box.style.display = "block";
+            
+            box.onclick = function() {
+                step++;
+                if (step < phrases.length) {
+                    document.getElementById("dialogue-text").innerText = phrases[step];
+                } else {
+                    document.getElementById("dialogue-text").innerText = "* СОЕДИНЕНИЕ ПРЕРВАНО (UIN: 4819204 ЗАБЛОКИРОВАН)";
+                    box.style.borderColor = "#ff0000";
+                }
+            };
+        }
+    </script>
+
+</body>
+</html>
